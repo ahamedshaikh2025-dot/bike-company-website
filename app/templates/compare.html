@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Compare Bikes</span><h1>Choose up to three</h1></section>
+<section class="section">
+  <form class="compare-picker" method="get">
+    {% for bike in all_bikes %}
+      <label><input type="checkbox" name="bike" value="{{ bike.id }}" {% if bike in bikes %}checked{% endif %}> {{ bike.name }}</label>
+    {% endfor %}
+    <button class="btn btn-sm" type="submit">Compare</button>
+  </form>
+  {% if bikes %}
+  <div class="compare-table">
+    <table>
+      <thead><tr><th>Spec</th>{% for bike in bikes %}<th>{{ bike.name }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for label, attr in [('Price','final_price'),('Mileage','mileage'),('Engine','engine_cc'),('Top Speed','top_speed'),('Fuel','fuel_type'),('ABS','abs_type'),('Weight','weight_kg')] %}
+          <tr><td>{{ label }}</td>{% for bike in bikes %}<td>{{ bike|attr(attr) }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

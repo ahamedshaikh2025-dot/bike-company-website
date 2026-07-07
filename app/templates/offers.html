@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Offers | proinfinum Bikes{% endblock %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Limited Time</span><h1>Cinematic Offers</h1><p>Festival benefits, flash sales, launch plans, and premium riding bundles.</p></section>
+<section class="ad-strip standalone" data-slider>
+  {% for ad in ads %}
+    <article class="ad-slide {% if loop.first %}active{% endif %}" style="background-image:url('{{ ad.media_url }}')">
+      <div><h2>{{ ad.title }}</h2><p>{{ ad.subtitle }}</p><a class="btn btn-sm" href="{{ ad.cta_url }}">{{ ad.cta_label }}</a></div>
+    </article>
+  {% endfor %}
+</section>
+<section class="section grid cards-2">
+  {% for offer in offers %}
+    <article class="offer-card" style="background-image:url('{{ offer.banner_image }}')">
+      <div>
+        <span class="eyebrow">{{ offer.discount_percent }}% Benefit</span>
+        <h2>{{ offer.title }}</h2>
+        <p>{{ offer.description }}</p>
+        <div class="countdown" data-countdown="{{ offer.valid_until.isoformat() }}">Loading...</div>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

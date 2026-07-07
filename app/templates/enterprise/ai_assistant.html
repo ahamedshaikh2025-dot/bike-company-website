@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">AI Assistant</span><h1>Bike FAQ Chatbot</h1></section>
+<section class="section panel">
+  <form method="post" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="question" value="{{ question }}" placeholder="Ask about bikes, finance, service, warranty, accessories" required>
+    <button class="btn btn-sm">Ask</button>
+  </form>
+  {% if response %}
+    <h2>Answer</h2>
+    <p>{{ response.answer }}</p>
+    <p>Confidence: {{ response.confidence }}{% if response.matched_question %} / Matched: {{ response.matched_question }}{% endif %}</p>
+  {% endif %}
+</section>
+{% endblock %}

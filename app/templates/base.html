@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}proinfinum Bikes | Premium Motorcycles{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}proinfinum Bikes builds premium motorcycles, luxury test ride experiences, finance tools, service booking, and rider-first ownership.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}proinfinum Bikes{% endblock %}">
+  <meta property="og:description" content="Premium motorcycles, test rides, offers, and rider services.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="{{ url_for('public.manifest') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script type="application/ld+json">{{ schema_org('Organization', {'name':'proinfinum Bikes','url':request.url_root,'telephone':'+91 90000 11111'})|safe }}</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('public.home') }}"><span>proinfinum</span>Bikes</a>
+    <button class="nav-toggle" data-nav-toggle aria-label="Open menu">Menu</button>
+    <nav class="nav" data-nav>
+      <a href="{{ url_for('public.products') }}">Bikes</a>
+      <a href="{{ url_for('public.offers') }}">Offers</a>
+      <a href="{{ url_for('public.compare') }}">Compare</a>
+      <a href="{{ url_for('public.recommend') }}">AI Finder</a>
+      <a href="{{ url_for('enterprise.ai_assistant') }}">Chatbot</a>
+      <a href="{{ url_for('enterprise.store') }}">Store</a>
+      <a href="{{ url_for('enterprise.nearby') }}">Locator</a>
+      <a href="{{ url_for('public.blog_index') }}">Blog</a>
+      <a href="{{ url_for('public.contact') }}">Contact</a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('customer.dashboard') }}">Account</a>
+        <a href="{{ url_for('enterprise.portal') }}">Portal</a>
+        {% if current_user.is_admin %}<a href="{{ url_for('admin.dashboard') }}">Admin</a>{% endif %}
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
+      {% endif %}
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">◐</button>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <section>
+      <h2>proinfinum Bikes</h2>
+      <p>Luxury performance motorcycles, finance, service, accessories, insurance, and rider support under one roof.</p>
+    </section>
+    <section>
+      <h3>Showroom</h3>
+      <p>Open daily 10:00 AM - 8:00 PM</p>
+      <p>WhatsApp: +91 90000 11111</p>
+    </section>
+    <section>
+      <h3>Newsletter</h3>
+      <form class="inline-form" method="post" action="{{ url_for('public.newsletter') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="email" type="email" placeholder="Email for launch alerts" required>
+        <button class="btn btn-sm" type="submit">Join</button>
+      </form>
+    </section>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

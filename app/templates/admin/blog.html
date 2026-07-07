@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>Blog</h1></section>
+<section class="section split"><form class="form-card" method="post">{{ form.hidden_tag() }}{% for field in form if field.type not in ['CSRFTokenField','SubmitField','BooleanField'] %}{{ render_field(field) }}{% endfor %}<label class="checkbox">{{ form.published() }} Published</label><button class="btn">Publish</button></form><div class="mini-list">{% for post in posts %}<a href="{{ url_for('public.blog_detail', slug=post.slug) }}"><strong>{{ post.title }}</strong><span>{{ post.category }}</span></a>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Configure {{ bike.name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <span class="eyebrow">Bike Configurator</span>
+  <h1>{{ bike.name }}</h1>
+  <p>Customize color, wheels, seat, exhaust, graphics, accessories, and engine package.</p>
+</section>
+<section class="section two-col">
+  <article class="panel">
+    <img class="product-hero-img" src="{{ bike.hero_image }}" alt="{{ bike.name }}">
+    <h2>Live Price</h2>
+    <p class="price">Rs {{ "{:,}".format(total) }}</p>
+    {% if saved_config %}
+      <p>Share link: <a href="{{ url_for('enterprise.shared_configuration', share_token=saved_config.share_token) }}">{{ url_for('enterprise.shared_configuration', share_token=saved_config.share_token, _external=True) }}</a></p>
+    {% endif %}
+  </article>
+  <form class="panel form-grid" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Color<select name="color">{% for color in bike.color_list %}<option>{{ color }}</option>{% endfor %}</select></label>
+    <label>Wheels<select name="wheels">{% for option in prices.wheels %}<option>{{ option }}</option>{% endfor %}</select></label>
+    <label>Seat<select name="seat">{% for option in prices.seat %}<option>{{ option }}</option>{% endfor %}</select></label>
+    <label>Exhaust<select name="exhaust">{% for option in prices.exhaust %}<option>{{ option }}</option>{% endfor %}</select></label>
+    <label>Graphics<select name="graphics">{% for option in prices.graphics %}<option>{{ option }}</option>{% endfor %}</select></label>
+    <label>Engine Variant<select name="engine_variant">{% for option in prices.engine_variant %}<option>{{ option }}</option>{% endfor %}</select></label>
+    <fieldset>
+      <legend>Accessories</legend>
+      {% for option, price in prices.accessories.items() %}
+        <label><input type="checkbox" name="accessories" value="{{ option }}"> {{ option }} (+Rs {{ "{:,}".format(price) }})</label>
+      {% endfor %}
+    </fieldset>
+    <button class="btn">Save Configuration</button>
+  </form>
+</section>
+{% endblock %}

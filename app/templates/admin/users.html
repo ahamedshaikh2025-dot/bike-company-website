@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>Users</h1></section>
+<section class="section table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.role }}</td><td>{{ user.created_at.date() }}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

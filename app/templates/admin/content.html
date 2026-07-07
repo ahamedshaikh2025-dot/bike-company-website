@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>Content Library</h1></section>
+<section class="section dashboard-grid"><div class="panel"><h2>Offers</h2>{% for offer in offers %}<p>{{ offer.title }}</p>{% endfor %}</div><div class="panel"><h2>Gallery</h2>{% for image in gallery %}<p>{{ image.title }}</p>{% endfor %}</div><div class="panel"><h2>Testimonials</h2>{% for item in testimonials %}<p>{{ item.name }}: {{ item.quote }}</p>{% endfor %}</div><div class="panel"><h2>Newsletter</h2>{% for item in subscribers %}<p>{{ item.email }}</p>{% else %}<p>No subscribers yet.</p>{% endfor %}</div></section>
+{% endblock %}

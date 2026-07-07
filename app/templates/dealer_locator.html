@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Dealer Locator</span><h1>Find a showroom or service center</h1></section>
+<section class="section grid cards-2">
+  {% for branch in branches %}
+    <article class="glass-tile"><strong>{{ branch.name }}</strong><span>{{ branch.address }}</span><span>{{ branch.office_hours }}</span><a href="https://maps.google.com/?q={{ branch.latitude }},{{ branch.longitude }}">Open map</a></article>
+  {% endfor %}
+</section>
+{% endblock %}

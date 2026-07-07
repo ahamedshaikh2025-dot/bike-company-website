@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>{% if bike.id %}Edit{% else %}Add{% endif %} Bike</h1></section>
+<section class="section"><form class="form-card wide" method="post" enctype="multipart/form-data">{{ form.hidden_tag() }}{% for field in form if field.type not in ['CSRFTokenField','SubmitField','BooleanField'] %}{{ render_field(field, 'form-select' if field.type == 'SelectField' else 'form-control') }}{% endfor %}<label class="checkbox">{{ form.is_featured() }} Featured</label><label class="checkbox">{{ form.is_latest() }} Latest</label><button class="btn">Save Bike</button></form></section>
+{% endblock %}

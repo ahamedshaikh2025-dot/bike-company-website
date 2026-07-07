@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Support Tickets</span><h1>Customer Support</h1></section>
+<section class="section two-col">
+  <form class="panel form-grid" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="subject" placeholder="Subject" required>
+    <select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select>
+    <textarea name="message" placeholder="How can we help?" required></textarea>
+    <button class="btn">Open Ticket</button>
+  </form>
+  <article class="panel">
+    <h2>Tickets</h2>
+    {% for ticket in tickets %}<p>{{ ticket.subject }} / {{ ticket.priority }} / {{ ticket.status }}</p>{% else %}<p>No tickets.</p>{% endfor %}
+  </article>
+</section>
+{% endblock %}

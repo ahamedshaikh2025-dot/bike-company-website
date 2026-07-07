@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>proinfinum Command Center</h1></section>
+<section class="section admin-nav"><a href="{{ url_for('admin.bikes') }}">Bikes</a><a href="{{ url_for('admin.bookings') }}">Bookings</a><a href="{{ url_for('admin.enquiries') }}">Enquiries</a><a href="{{ url_for('admin.ads') }}">Ads</a><a href="{{ url_for('admin.blog') }}">Blog</a><a href="{{ url_for('admin.users') }}">Users</a><a href="{{ url_for('admin.content') }}">Content</a><a href="{{ url_for('admin.reports', report_name='sales', fmt='csv') }}">Sales CSV</a><a href="{{ url_for('admin.reports', report_name='bookings', fmt='pdf') }}">Booking PDF</a></section>
+<section class="stats admin-stats">
+  {% for label, value in analytics.items() %}<div><strong>{{ "{:,}".format(value) }}</strong><span>{{ label|title }}</span></div>{% endfor %}
+</section>
+<section class="section dashboard-grid">
+  <article class="panel"><h2>Business Metrics</h2>{% for label, value in commerce.items() %}<p>{{ label|title }}: {{ value }}</p>{% endfor %}</article>
+  <article class="panel"><h2>Top Bikes</h2>{% for bike, count in top_bikes %}<p>{{ bike }} / {{ count }} bookings</p>{% endfor %}</article>
+  <article class="panel"><h2>Advertisement Performance</h2>{% for campaign in campaigns %}<p>{{ campaign.name }} / {{ campaign.channel }} / {{ campaign.conversions }} conversions</p>{% endfor %}</article>
+  <article class="panel"><h2>Heatmap Summary</h2><p>High engagement: hero CTAs, configurator, finance calculator, offers, service booking.</p></article>
+</section>
+<section class="section panel"><h2>Recent Bookings</h2>{% for booking in recent_bookings %}<p>{{ booking.name }} requested {{ booking.bike.name }} on {{ booking.preferred_date }}</p>{% else %}<p>No recent bookings.</p>{% endfor %}</section>
+{% endblock %}

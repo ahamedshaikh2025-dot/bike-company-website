@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Shared Configuration</span><h1>{{ config.bike.name }}</h1><p>Rs {{ "{:,}".format(config.total_price) }}</p></section>
+<section class="section panel">
+  <p><strong>Color:</strong> {{ config.color }}</p>
+  <p><strong>Wheels:</strong> {{ config.wheels }}</p>
+  <p><strong>Seat:</strong> {{ config.seat }}</p>
+  <p><strong>Accessories:</strong> {{ config.accessories or "None" }}</p>
+  <p><strong>Exhaust:</strong> {{ config.exhaust }}</p>
+  <p><strong>Graphics:</strong> {{ config.graphics }}</p>
+  <p><strong>Engine:</strong> {{ config.engine_variant }}</p>
+</section>
+{% endblock %}

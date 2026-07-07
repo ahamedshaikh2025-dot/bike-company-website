@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">GPS Locator</span><h1>Nearby Service Centers</h1></section>
+<section class="section panel">
+  <form class="inline-form" method="get">
+    <input name="lat" placeholder="Latitude" value="{{ lat or '' }}">
+    <input name="lng" placeholder="Longitude" value="{{ lng or '' }}">
+    <button class="btn btn-sm">Calculate Distance</button>
+  </form>
+  {% for center in centers %}
+    <p><strong>{{ center.name }}</strong> - {{ center.address }}{% if lat and lng %} / {{ distance(lat, lng, center.latitude, center.longitude) }} km{% endif %}</p>
+  {% endfor %}
+</section>
+{% endblock %}

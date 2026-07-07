@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>Enquiries</h1></section>
+<section class="section grid cards-2">{% for enquiry in enquiries %}<article class="panel"><strong>{{ enquiry.subject }}</strong><p>{{ enquiry.message }}</p><span>{{ enquiry.name }} / {{ enquiry.email }}</span></article>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Finance Suite</span><h1>EMI, loan, insurance, trade-in</h1></section>
+<section class="section grid cards-3">
+  <div class="calculator-panel"><h2>Loan EMI</h2><label>Principal<input data-emi-principal value="500000" type="number"></label><label>Rate<input data-emi-rate value="9.5" step="0.1" type="number"></label><label>Months<input data-emi-months value="36" type="number"></label><strong data-emi-output></strong></div>
+  <div class="calculator-panel"><h2>Insurance</h2><input data-insurance-price type="number" value="500000"><input data-insurance-engine type="number" value="400"><strong data-insurance-output></strong></div>
+  <div class="calculator-panel"><h2>Trade-in</h2><input data-trade-price type="number" value="400000"><input data-trade-age type="number" value="2"><input data-trade-condition type="number" value="8"><strong data-trade-output></strong></div>
+</section>
+{% endblock %}

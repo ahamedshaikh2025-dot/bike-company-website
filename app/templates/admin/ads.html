@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>Advertisements</h1></section>
+<section class="section split"><form class="form-card" method="post">{{ form.hidden_tag() }}{% for field in form if field.type not in ['CSRFTokenField','SubmitField','BooleanField'] %}{{ render_field(field, 'form-select' if field.type == 'SelectField' else 'form-control') }}{% endfor %}<label class="checkbox">{{ form.active() }} Active</label><button class="btn">Save Ad</button></form><div class="mini-list">{% for ad in ads %}<a><strong>{{ ad.title }}</strong><span>{{ ad.media_type }} / priority {{ ad.priority }}</span></a>{% endfor %}</div></section>
+{% endblock %}

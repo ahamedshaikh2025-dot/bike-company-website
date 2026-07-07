@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Service Center</span><h1>Book and Track Service</h1></section>
+<section class="section two-col">
+  <form class="panel form-grid" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="bike_model" placeholder="Bike model" required>
+    <select name="service_type"><option>Periodic Service</option><option>Repair</option><option>Accessory Fitment</option><option>Warranty Inspection</option></select>
+    <select name="service_center_id">{% for center in centers %}<option value="{{ center.id }}">{{ center.name }} - {{ center.city }}</option>{% endfor %}</select>
+    <select name="mechanic_id">{% for mechanic in mechanics %}<option value="{{ mechanic.id }}">{{ mechanic.name }} - {{ mechanic.specialization }}</option>{% endfor %}</select>
+    <input name="preferred_date" type="date" required>
+    <button class="btn">Book Service</button>
+  </form>
+  <article class="panel">
+    <h2>Digital Ownership</h2>
+    <p>Track repair progress, reminders, service reports, maintenance history, digital warranty, and extended warranty from your portal.</p>
+    <a class="btn btn-sm" href="{{ url_for('enterprise.portal') }}">Open Portal</a>
+  </article>
+</section>
+{% endblock %}

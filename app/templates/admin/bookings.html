@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>Bookings</h1></section>
+<section class="section table-wrap"><table><thead><tr><th>Customer</th><th>Bike</th><th>Date</th><th>Status</th></tr></thead><tbody>{% for booking in bookings %}<tr><td>{{ booking.name }}<br>{{ booking.phone }}</td><td>{{ booking.bike.name }}</td><td>{{ booking.preferred_date }}</td><td><form method="post" action="{{ url_for('admin.booking_status', booking_id=booking.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="status"><option>{{ booking.status }}</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select><button class="btn btn-sm">Save</button></form></td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Admin</span><h1>Manage Bikes</h1><a class="btn btn-sm" href="{{ url_for('admin.bike_form') }}">Add Bike</a></section>
+<section class="section table-wrap"><table><thead><tr><th>Name</th><th>Brand</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody>{% for bike in bikes %}<tr><td>{{ bike.name }}</td><td>{{ bike.brand }}</td><td>Rs {{ "{:,}".format(bike.final_price) }}</td><td>{{ bike.stock }}</td><td><a href="{{ url_for('admin.bike_form', bike_id=bike.id) }}">Edit</a><form method="post" action="{{ url_for('admin.bike_delete', bike_id=bike.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-btn">Delete</button></form></td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

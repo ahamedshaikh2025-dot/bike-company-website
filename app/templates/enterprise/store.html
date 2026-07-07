@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Accessories Store</span><h1>Rider Gear and Genuine Parts</h1></section>
+<section class="section admin-nav">
+  <a href="{{ url_for('enterprise.store') }}">All</a>
+  {% for category in categories %}<a href="{{ url_for('enterprise.store', category=category) }}">{{ category }}</a>{% endfor %}
+  {% if current_user.is_authenticated %}<a href="{{ url_for('enterprise.cart') }}">Cart</a>{% endif %}
+</section>
+<section class="section card-grid">
+  {% for product in products %}
+    <article class="bike-card">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}">
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.category }} / SKU {{ product.sku }}</p>
+      <p class="price">Rs {{ "{:,}".format(product.price) }}</p>
+      <form method="post" action="{{ url_for('enterprise.cart_add', product_id=product.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="quantity" type="number" min="1" value="1">
+        <button class="btn btn-sm">Add to Cart</button>
+      </form>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

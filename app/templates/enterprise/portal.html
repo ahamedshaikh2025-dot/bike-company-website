@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Customer Portal</span><h1>{{ current_user.name }}</h1><p>Profile, loyalty, saved searches, addresses, service, warranty, referrals, and notifications.</p></section>
+<section class="section dashboard-grid">
+  <article class="panel"><h2>Loyalty</h2>{% if loyalty %}<p>{{ loyalty.tier }} / {{ loyalty.points_balance }} points</p>{% else %}<p>No membership yet.</p>{% endif %}</article>
+  <article class="panel"><h2>Recently Viewed</h2>{% for item in recent_views %}<p>{{ item.bike.name }}</p>{% else %}<p>No recent views.</p>{% endfor %}</article>
+  <article class="panel"><h2>Saved Searches</h2>{% for item in saved_searches %}<p><a href="{{ url_for('public.products') }}?{{ item.query_string }}">{{ item.name }}</a></p>{% else %}<p>No saved searches.</p>{% endfor %}</article>
+  <article class="panel"><h2>Notifications</h2>{% for note in notifications %}<p>{{ note.title }} - {{ note.message }}</p>{% else %}<p>No notifications.</p>{% endfor %}</article>
+  <article class="panel"><h2>Service History</h2>{% for item in service_history %}<p>{{ item.bike_model }} / {{ item.odometer_km }} km / Rs {{ "{:,}".format(item.cost) }}</p>{% else %}<p>No maintenance records.</p>{% endfor %}</article>
+  <article class="panel"><h2>Warranty</h2>{% for item in warranties %}<p>{{ item.warranty_number }} / valid until {{ item.ends_at }}</p>{% else %}<p>No warranty records.</p>{% endfor %}</article>
+  <form class="panel" method="post" action="{{ url_for('enterprise.profile_photo') }}" enctype="multipart/form-data"><h2>Profile Photo</h2><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="profile_photo" type="file" accept="image/*"><button class="btn btn-sm">Upload</button></form>
+  <form class="panel" method="post" action="{{ url_for('enterprise.address_add') }}"><h2>Address</h2><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="label" placeholder="Label"><input name="line1" placeholder="Address line 1" required><input name="city" placeholder="City" required><input name="state" placeholder="State" required><input name="postal_code" placeholder="Postal code" required><button class="btn btn-sm">Save</button></form>
+  <form class="panel" method="post" action="{{ url_for('enterprise.referral_add') }}"><h2>Referral</h2><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="email" type="email" placeholder="Friend email" required><button class="btn btn-sm">Invite</button></form>
+</section>
+{% endblock %}

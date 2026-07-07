@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Private Test Ride</span><h1>{{ bike.name }}</h1></section>
+<section class="section">
+  <form class="form-card narrow" method="post">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.name) }}
+    {{ render_field(form.email) }}
+    {{ render_field(form.phone) }}
+    {{ render_field(form.preferred_date) }}
+    {{ render_field(form.city) }}
+    {{ render_field(form.notes) }}
+    <button class="btn">Confirm Test Ride</button>
+  </form>
+</section>
+{% endblock %}

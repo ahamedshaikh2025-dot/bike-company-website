@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Gallery</span><h1>Showroom, rides, service</h1></section>
+<section class="section gallery-grid">
+  {% for image in gallery %}<img src="{{ image.image_url }}" alt="{{ image.alt_text }}" loading="lazy">{% endfor %}
+</section>
+{% endblock %}

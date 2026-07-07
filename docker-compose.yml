@@ -1,0 +1,32 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      FLASK_CONFIG: production
+      DATABASE_URL: postgresql://velocity:velocity_password@db:5432/velocity_bikes
+    depends_on:
+      - db
+    volumes:
+      - ./instance:/app/instance
+      - ./app/static/uploads:/app/app/static/uploads
+    command: >
+      sh -c "flask --app run.py bootstrap-db &&
+      gunicorn --config gunicorn.conf.py wsgi:app"
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: velocity_bikes
+      POSTGRES_USER: velocity
+      POSTGRES_PASSWORD: velocity_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

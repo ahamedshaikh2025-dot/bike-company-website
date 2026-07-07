@@ -1,0 +1,32 @@
+{% macro render_field(field, class_name='form-control') %}
+  <div class="field">
+    {{ field.label(class='form-label') }}
+    {{ field(class=class_name) }}
+    {% for error in field.errors %}
+      <span class="field-error">{{ error }}</span>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro bike_card(bike) %}
+  <article class="bike-card">
+    <a href="{{ url_for('public.product_detail', slug=bike.slug) }}" class="bike-image">
+      <img src="{{ bike.hero_image }}" alt="{{ bike.name }}" loading="lazy">
+      <span>{{ bike.availability }}</span>
+    </a>
+    <div class="bike-body">
+      <div class="eyebrow">{{ bike.brand }} / {{ bike.category.name }}</div>
+      <h3>{{ bike.name }}</h3>
+      <p>{{ bike.summary }}</p>
+      <div class="spec-row">
+        <span>{{ bike.engine_cc }} cc</span>
+        <span>{{ bike.mileage }} km/l</span>
+        <span>{{ bike.top_speed }} km/h</span>
+      </div>
+      <div class="card-actions">
+        <strong>Rs {{ "{:,}".format(bike.final_price) }}</strong>
+        <a class="btn btn-sm" href="{{ url_for('public.product_detail', slug=bike.slug) }}">View</a>
+      </div>
+    </div>
+  </article>
+{% endmacro %}

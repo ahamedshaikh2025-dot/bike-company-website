@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Customer Dashboard</span><h1>{{ current_user.name }}</h1><p>Track bookings, wishlist, reservations, service, invoices, and orders.</p></section>
+<section class="section admin-nav"><a href="{{ url_for('enterprise.portal') }}">Portal</a><a href="{{ url_for('enterprise.service_center') }}">Book Service</a><a href="{{ url_for('enterprise.store') }}">Store</a><a href="{{ url_for('enterprise.support') }}">Support</a></section>
+<section class="section dashboard-grid">
+  <div class="panel"><h2>Bookings</h2>{% for booking in bookings %}<p><strong>{{ booking.bike.name }}</strong> / {{ booking.preferred_date }} / {{ booking.status }}</p>{% else %}<p>No bookings yet.</p>{% endfor %}</div>
+  <div class="panel"><h2>Wishlist</h2>{% for item in wishlist %}<form method="post" action="{{ url_for('customer.wishlist_remove', bike_id=item.bike_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><span>{{ item.bike.name }}</span><button class="link-btn">Remove</button></form>{% else %}<p>No saved bikes.</p>{% endfor %}</div>
+  <div class="panel"><h2>Reservations</h2>{% for order in orders %}<p><strong>{{ order.invoice_number }}</strong> / Rs {{ "{:,}".format(order.amount) }} / {{ order.status }} / <a href="{{ url_for('enterprise.bike_invoice', order_id=order.id) }}">Invoice</a></p>{% else %}<p>No reservations yet.</p>{% endfor %}</div>
+  <div class="panel"><h2>Accessory Orders</h2>{% for order in ecommerce_orders %}<p><strong>{{ order.invoice_number }}</strong> / Rs {{ "{:,}".format(order.total) }} / {{ order.status }}</p>{% else %}<p>No accessory orders yet.</p>{% endfor %}</div>
+  <div class="panel"><h2>Service Progress</h2>{% for booking in service_bookings %}<p>{{ booking.bike_model }} / {{ booking.status }} / {{ booking.progress }}% / <a href="{{ url_for('enterprise.service_report', booking_id=booking.id) }}">Report</a></p>{% else %}<p>No service bookings yet.</p>{% endfor %}</div>
+  <form class="panel" method="post" action="{{ url_for('customer.service_booking') }}"><h2>Service Booking</h2><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="bike_model" placeholder="Bike model" required><select name="service_type"><option>Periodic Service</option><option>Repair</option><option>Accessory Fitment</option></select><input name="preferred_date" type="date" required><button class="btn btn-sm">Book Service</button></form>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Contact</span><h1>Talk to a specialist</h1><p>Book a consultation, showroom visit, finance discussion, or service support call.</p></section>
+<section class="section split">
+  <form class="form-card" method="post">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.name) }}
+    {{ render_field(form.email) }}
+    {{ render_field(form.phone) }}
+    {{ render_field(form.subject) }}
+    {{ render_field(form.message) }}
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+  <div class="contact-panel">
+    <h2>proinfinum HQ</h2>
+    <p>Email: hello@proinfinumbikes.com</p>
+    <p>Phone: +91 90000 11111</p>
+    <p>Office Hours: 10:00 AM - 8:00 PM</p>
+    <a class="btn btn-sm" href="https://wa.me/919000011111">WhatsApp</a>
+    <div class="map">Google Map Embed Area</div>
+    {% for branch in branches %}
+      <article><strong>{{ branch.name }}</strong><p>{{ branch.address }}</p><span>{{ branch.phone }}</span></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

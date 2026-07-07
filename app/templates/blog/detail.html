@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ post.meta_title or post.title }} | proinfinum Bikes{% endblock %}
+{% block meta_description %}{{ post.meta_description or post.excerpt }}{% endblock %}
+{% block content %}
+<article class="article">
+  <img src="{{ post.featured_image }}" alt="{{ post.title }}">
+  <span class="eyebrow">{{ post.category }} / {{ post.tags }}</span>
+  <h1>{{ post.title }}</h1>
+  <p class="lead">{{ post.excerpt }}</p>
+  <div class="article-body">{{ post.body }}</div>
+</article>
+{% endblock %}

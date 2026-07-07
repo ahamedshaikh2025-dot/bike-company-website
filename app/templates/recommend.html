@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field, bike_card %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">AI Bike Recommendation</span><h1>Find your fit</h1><p>Tell us your riding intent and budget. The matching engine scores bikes by use case and value.</p></section>
+<section class="section split">
+  <form class="form-card" method="post">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.budget) }}
+    {{ render_field(form.riding_style, 'form-select') }}
+    <label class="checkbox">{{ form.city_use() }} Mostly city riding</label>
+    <button class="btn" type="submit">Recommend Bikes</button>
+  </form>
+  <div class="grid cards-1">
+    {% for bike in results %}{{ bike_card(bike) }}{% else %}<p>Your recommendations will appear here.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

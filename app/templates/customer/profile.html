@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Profile</span><h1>Manage preferences</h1></section>
+<section class="section">
+  <form class="form-card narrow" method="post">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.name) }}
+    {{ render_field(form.phone) }}
+    {{ render_field(form.address) }}
+    {{ render_field(form.city) }}
+    {{ render_field(form.preferred_language, 'form-select') }}
+    <button class="btn">Update Profile</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% from "macros.html" import bike_card %}
+{% block content %}
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=85">
+    <source src="https://cdn.coverr.co/videos/coverr-motorcycle-on-the-road-1572/1080p.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Luxury Performance / 2026 Collection</span>
+    <h1><span data-rotator="Ride the Future|Own the Apex|Command Every Road">Ride the Future</span></h1>
+    <p>Premium motorcycles engineered for speed, presence, comfort, and unforgettable ownership.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('public.products') }}">Explore Bikes</a>
+      <a class="btn btn-ghost" href="{{ url_for('public.recommend') }}">Find My Bike</a>
+    </div>
+  </div>
+</section>
+
+<section class="ad-strip" data-slider>
+  {% for ad in ads %}
+    <article class="ad-slide {% if loop.first %}active{% endif %}" style="background-image:url('{{ ad.media_url }}')">
+      <div>
+        <span class="eyebrow">Cinematic Advertisement</span>
+        <h2>{{ ad.title }}</h2>
+        <p>{{ ad.subtitle }}</p>
+        <a class="btn btn-sm" href="{{ ad.cta_url }}">{{ ad.cta_label }}</a>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="eyebrow">Featured Bikes</span>
+    <h2>Flagship Machines</h2>
+    <a href="{{ url_for('public.products') }}">View all</a>
+  </div>
+  <div class="grid cards-4">
+    {% for bike in featured_bikes %}{{ bike_card(bike) }}{% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="eyebrow">Personalized For You</span>
+    <h2>Based on browsing and wishlist signals</h2>
+    <a href="{{ url_for('enterprise.ai_assistant') }}">Ask AI</a>
+  </div>
+  <div class="grid cards-4">
+    {% for bike in personalized_bikes %}{{ bike_card(bike) }}{% endfor %}
+  </div>
+</section>
+
+<section class="section split">
+  <div>
+    <span class="eyebrow">Latest Models</span>
+    <h2>Born for the next road</h2>
+    <p>New platforms with advanced ABS, rider modes, connected diagnostics, premium lighting, and refined ownership support.</p>
+  </div>
+  <div class="mini-list">
+    {% for bike in latest_bikes %}
+      <a href="{{ url_for('public.product_detail', slug=bike.slug) }}"><strong>{{ bike.name }}</strong><span>Rs {{ "{:,}".format(bike.final_price) }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="eyebrow">Categories</span>
+    <h2>Choose your riding style</h2>
+  </div>
+  <div class="grid cards-5">
+    {% for category in categories %}
+      <a class="glass-tile" href="{{ url_for('public.products', q='', brand='', availability='') }}">
+        <strong>{{ category.name }}</strong>
+        <span>{{ category.description }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stats">
+  {% for label, value in stats.items() %}
+    <div><strong>{{ value }}+</strong><span>{{ label|title }}</span></div>
+  {% endfor %}
+</section>
+
+<section class="section split reverse">
+  <div class="timeline">
+    <div><span>2018</span><p>proinfinum performance studio founded.</p></div>
+    <div><span>2021</span><p>First flagship dealership and service lounge launched.</p></div>
+    <div><span>2024</span><p>Electric GT platform entered premium urban testing.</p></div>
+    <div><span>2026</span><p>Virtual showroom, AI recommendation, and finance suite released.</p></div>
+  </div>
+  <div>
+    <span class="eyebrow">Why Choose Us</span>
+    <h2>Premium from test ride to first service</h2>
+    <p>Certified product specialists, transparent finance, curated accessories, extended warranty, rapid service slots, and ownership alerts.</p>
+    <div class="awards"><span>Design Excellence</span><span>Best Dealer Experience</span><span>Rider Safety Award</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><span class="eyebrow">Customer Reviews</span><h2>Riders speak</h2></div>
+  <div class="grid cards-3">
+    {% for review in testimonials %}
+      <article class="quote"><strong>{{ review.name }}</strong><span>{{ review.city }} / {{ review.rating }} stars</span><p>{{ review.quote }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section gallery-grid">
+  {% for image in gallery %}
+    <img src="{{ image.image_url }}" alt="{{ image.alt_text }}" loading="lazy">
+  {% endfor %}
+</section>
+
+<section class="section">
+  <div class="section-head"><span class="eyebrow">Latest News</span><h2>From the garage</h2></div>
+  <div class="grid cards-3">
+    {% for post in posts %}
+      <article class="post-card">
+        <img src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt }}</p>
+        <a href="{{ url_for('public.blog_detail', slug=post.slug) }}">Read article</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="partners">
+  <span>Brembo</span><span>Akrapovic</span><span>Michelin</span><span>Motul</span><span>Ohlins</span>
+</section>
+{% endblock %}

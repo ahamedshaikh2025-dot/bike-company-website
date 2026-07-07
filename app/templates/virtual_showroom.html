@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Virtual Showroom</span><h1>360 degree inspired preview</h1><p>Rotate the featured stage and inspect flagship models in a focused digital showroom.</p></section>
+<section class="showroom" data-showroom>
+  {% for bike in bikes %}
+    <article><img src="{{ bike.hero_image }}" alt="{{ bike.name }}"><h2>{{ bike.name }}</h2><p>{{ bike.summary }}</p></article>
+  {% endfor %}
+</section>
+{% endblock %}

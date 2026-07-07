@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><span class="eyebrow">Shopping Cart</span><h1>Checkout</h1></section>
+<section class="section panel">
+  {% for item in items %}
+    <p>{{ item.product.name }} x {{ item.quantity }} - Rs {{ "{:,}".format(item.product.price * item.quantity) }}</p>
+  {% else %}
+    <p>Your cart is empty.</p>
+  {% endfor %}
+  <hr>
+  <p>Subtotal: Rs {{ "{:,}".format(totals.subtotal) }}</p>
+  <p>Discount: Rs {{ "{:,}".format(totals.discount) }}</p>
+  <h2>Total: Rs {{ "{:,}".format(totals.total) }}</h2>
+  <form method="post" action="{{ url_for('enterprise.checkout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="coupon" placeholder="Coupon code" value="{{ coupon.code if coupon else '' }}">
+    <button class="btn">Place Order</button>
+  </form>
+</section>
+{% endblock %}
