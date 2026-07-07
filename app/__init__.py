@@ -38,6 +38,7 @@ def create_app(config_name=None):
     register_template_helpers(app)
     register_error_handlers(app)
     register_security_headers(app)
+    bootstrap_database(app)
 
     return app
 
@@ -78,6 +79,19 @@ def register_cli(app):
             return
         seed_database(app)
         print("proinfinum Bikes database bootstrapped.")
+
+
+def bootstrap_database(app):
+    if app.config.get("TESTING") or not app.config.get("AUTO_BOOTSTRAP_DATABASE"):
+        return
+
+    from .models import Bike
+    from .seed import seed_database
+
+    with app.app_context():
+        db.create_all()
+        if not Bike.query.first():
+            seed_database(app)
 
 
 def register_template_helpers(app):

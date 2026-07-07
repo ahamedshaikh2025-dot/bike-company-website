@@ -22,4 +22,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD curl --fail http://127.0.0.1:8000/health || exit 1
 
-CMD ["gunicorn", "--config", "gunicorn.conf.py", "wsgi:app"]
+CMD ["sh", "-c", "flask --app run.py bootstrap-db && gunicorn --config gunicorn.conf.py wsgi:app"]

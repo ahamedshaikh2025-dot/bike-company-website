@@ -7,11 +7,53 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
+def sqlite_database_path():
+    explicit_path = os.getenv("SQLITE_DATABASE_PATH")
+    storage_dir = os.getenv("SQLITE_DATABASE_DIR") or os.getenv("RENDER_DISK_PATH")
+    filename = os.getenv("SQLITE_DATABASE_NAME", "velocity_bikes.db")
+
+    if explicit_path:
+        path = Path(explicit_path)
+    elif storage_dir:
+        path = Path(storage_dir) / filename
+    else:
+        path = BASE_DIR / "instance" / filename
+
+    if not path.is_absolute():
+        path = BASE_DIR / path
+
+    path = path.resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def sqlite_uri(path):
+    return f"sqlite:///{path.as_posix()}"
+
+
+def normalize_sqlite_url(url):
+    if url == "sqlite:///:memory:":
+        return url
+    if not url.startswith("sqlite:///"):
+        return url
+
+    raw_path = url.replace("sqlite:///", "", 1)
+    path = Path(raw_path)
+    if not path.is_absolute():
+        path = BASE_DIR / path
+
+    path = path.resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return sqlite_uri(path)
+
+
 def database_url():
     url = os.getenv("DATABASE_URL")
     if url and url.startswith("postgres://"):
         return url.replace("postgres://", "postgresql://", 1)
-    return url or f"sqlite:///{BASE_DIR / 'instance' / 'velocity_bikes.db'}"
+    if url:
+        return normalize_sqlite_url(url)
+    return sqlite_uri(sqlite_database_path())
 
 
 class Config:
@@ -20,6 +62,7 @@ class Config:
     SQLALCHEMY_DATABASE_URI = database_url()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    AUTO_BOOTSTRAP_DATABASE = os.getenv("AUTO_BOOTSTRAP_DATABASE", "true").lower() == "true"
     WTF_CSRF_TIME_LIMIT = None
     REMEMBER_COOKIE_HTTPONLY = True
     SESSION_COOKIE_HTTPONLY = True
